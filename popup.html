@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login/Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 300px;
+            padding: 20px;
+            background-image:url('download.jpeg');
+            background-size: cover; /* Ensures the image covers the full background */
+           background-position: center; /* Centers the background image */
+            background-repeat: no-repeat; /* Prevents image repetition */
+            height: 100vh; /
+        }
+
+        .form-section {
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #E0778E;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #E13576;
+        }
+
+        .switch-form {
+            background-color: #6c757d;
+        }
+
+        .switch-form:hover {
+            background-color: #5a6268;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        h2{
+          color: #382423;
+          text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Form -->
+    <div id="loginSection" class="form-section">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <input type="text" id="loginUsername" placeholder="Username" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <button class="switch-form" id="showRegister">Create New Account</button>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registerSection" class="form-section hidden">
+        <h2>Register</h2>
+        <form id="registerForm">
+            <input type="text" id="regUsername" placeholder="Username" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <button type="submit">Register</button>
+        </form>
+        <button class="switch-form" id="showLogin">Back to Login</button>
+    </div>
+
+    <!-- Message Display -->
+    <div id="message" class="message"></div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

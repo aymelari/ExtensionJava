@@ -1,0 +1,18 @@
+#logoutButton {
+    /* background-color: #ff4d77;  */
+    position: absolute;  /* Position relative to the page */
+    top: 10px;           /* Distance from the top */
+    right: 10px;   
+    background-image: url('download23.jpeg');
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    
+}
+
+#logoutButton:hover {
+    background-color: #cc0000; /* Darker red on hover */
+}

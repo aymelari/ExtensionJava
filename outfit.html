@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="./outfit.js"></script>
+    <script src="./logout.js" defer></script>
+
+  <link rel="stylesheet" href="logout.css"> <style>
+        /* Styling for the outfit container */
+        body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 100vh;
+    background-image: url('pexels-jmark-250591.jpg');
+    background-position: center;
+    background-size: cover;
+}
+
+#outfitPackages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 0;
+    margin: 40px 0;
+    list-style: none;
+    width: 90%;
+}
+
+.outfit-package {
+    flex: 1 1 calc(33.33% - 16px);
+    max-width: calc(33.33% - 16px);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #ebdce3;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.outfit-package:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.outfit-package h3 {
+    margin: 0 0 10px;
+    font-size: 1.2em;
+    color: #333;
+}
+
+.product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.product-item {
+    flex: 1 1 calc(50% - 10px);
+    max-width: calc(50% - 10px);
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 10px;
+    background-color: #f9f9f9;
+}
+
+.product-item h4 {
+    font-size: 0.9em;
+    margin: 5px 0;
+    color: #555;
+}
+
+.product-item p {
+    margin: 0;
+    font-size: 0.8em;
+    color: #777;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 20px 0;
+}
+
+.add-outfit-btn {
+    background-color: #E13576;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 20px 0;
+    border: none;
+}
+
+.add-outfit-btn:hover {
+    background-color: #E0007C;
+}
+
+/* Delete button styling */
+.delete-btn {
+    background-color: #ff4d4d;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.delete-btn:hover {
+    background-color: #ff1a1a;
+}
+.total-price {
+    font-size: 1.1em;
+    color: #E13576;
+    font-weight: 600;
+    margin: 15px 0;
+    padding: 8px 0;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+    text-align: right;
+}
+/* Responsive adjustments */
+
+    </style>
+   
+</head>
+<body>
+    <button id="logoutButton">Logout</button>
+    <h1>Your Outfits</h1>
+    <a href="/createOutfit.html" class="add-outfit-btn">Add Outfit</a>
+    <div id="outfitPackages"></div>
+   
+
+   
+</body>
+</html>

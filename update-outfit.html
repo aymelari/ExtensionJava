@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Outfit</title>
+    <script type="module" src="./updateOutfit.js"></script>
+    
+    <script src="./logout.js" defer></script>
+
+    <link rel="stylesheet" href="logout.css"><style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center; */
+            min-height: 100vh;
+            background-image: url('pexels-jmark-250591.jpg');
+            background-position: center;
+            background-size: cover;
+        }
+
+        #wishlistItems {
+            list-style: none;
+            padding: 0;
+            /* width: 45%; */
+            margin-right: 20px;
+            /* Add space between wishlist and outfit container */
+            overflow: scroll;
+            height: 80vh;
+
+        }
+
+        ::-webkit-scrollbar {
+            width: 20px;
+        }
+
+        /* Track */
+        ::-webkit-scrollbar-track {
+            box-shadow: inset 0 0 5px grey;
+            border-radius: 10px;
+        }
+
+        /* Handle */
+        ::-webkit-scrollbar-thumb {
+            background: #E0778E;
+            border-radius: 10px;
+        }
+
+        /* Handle on hover */
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E0778E;
+        }
+
+        #outfitContainer {
+            width: 80%;
+            height: 90vh;
+            border: 2px dashed #aaa;
+            position: relative;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            padding: 10px;
+        }
+
+        .product-item {
+            width: 120px;
+            text-align: center;
+            margin: 5px;
+        }
+
+        .product-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        #wishlistItems {
+            list-style: none;
+            padding: 0;
+        }
+
+        #wishlistItems li {
+            background-color: #ffffffb0;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        #wishlistItems img {
+            margin-right: 10px;
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .actions {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .actions button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        .actions button:hover {
+            background-color: #45a049;
+        }
+
+        .product-image {
+            width: 100px;
+            /* Adjust the size as needed */
+            height: 100px;
+            /* Maintain the aspect ratio or use auto if needed */
+            object-fit: cover;
+            /* Ensure the image fits well within the size */
+            position: absolute;
+            /* Required for draggable functionality */
+            cursor: grab;
+            /* Change the cursor when hovering over the image */
+        }
+
+        header {
+            text-align: center;
+        }
+
+        header h1 {
+            display: inline-block;
+            background-color: #E13576;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 20px 0;
+            border: none;
+
+        }
+
+        .outfit_detail {
+            font-size: 16px;
+            text-align: center;
+            background-color: #ffffffb0;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 15px;
+
+        }
+
+        #totalPrice {
+            margin-bottom: 0;
+        }
+
+        .update_outfit {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .update_outfit div {
+            width: 45%;
+        }
+
+        .title2 {
+            text-align: center;
+            background-color: #E13576;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin: 20px 0;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="logoutButton">Logout</button>
+    <header>
+        <h1>Update Outfit</h1>
+        <!-- <p id="wishlistTitle">Wishlist</p> -->
+    </header>
+
+    <section class="outfit_detail">
+        <!-- <h2>Outfit Details</h2> -->
+        <label for="outfitName">Outfit Name:</label>
+        <input type="text" id="outfitName" placeholder="Enter outfit name" />
+        <p id="totalPrice">Total Price: $0.00</p>
+    </section>
+
+    <section class="update_outfit">
+        <div>
+            <!-- <h2>Arrange Outfit</h2> -->
+            <div id="outfitContainer"></div>
+        </div>
+
+        <div>
+            <h2 class="title2">Select Products from Wishlist</h2>
+            <ul id="wishlistItems">
+                <!-- Wishlist items dynamically populated -->
+            </ul>
+        </div>
+    </section>
+
+
+    <div class="actions">
+        <button id="saveOutfitButton">Save Outfit</button>
+    </div>
+   
+
+</body>
+
+</html>

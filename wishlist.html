@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="./wishlist.js" defer></script>
+  <script src="./logout.js" defer></script>
+
+  <link rel="stylesheet" href="logout.css"><style>
+ 
+
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      min-height: 100vh;
+     background-image: url('pexels-jmark-250591.jpg');
+     background-position: center;
+     background-size: cover;
+    }
+
+    /* Controls container styling */
+    #controls {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      align-items: center;
+      padding: 10px 20px;
+      margin-top: 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #F9EDE4;
+    }
+
+    /* Buttons styling */
+    button {
+      background-color: #E13576;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      padding: 8px 16px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #E0007C;
+    }
+
+    a button {
+      margin-left: 8px;
+    }
+
+    label {
+      font-size: 14px;
+      margin-right: 8px;
+    }
+
+    select {
+      padding: 4px 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    /* Wishlist container for products */
+    .wishlist-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+      margin: 40px 0;
+    }
+
+    .product-item {
+      flex: 1 1 calc(25% - 16px);
+      max-width: calc(25% - 16px);
+      box-sizing: border-box;
+    }
+
+    .product-box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      height: 400px;
+    }
+
+    .product-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .product-box h3 {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    .delete-btn {
+      background-color: #ff4d4d;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: auto;
+    }
+
+    .delete-btn:hover {
+      background-color: #ff1a1a;
+    }
+
+    /* Hidden filter section */
+    #filterSection {
+      display: none; /* Hidden by default */
+      margin-left: 16px;
+    }
+    #filterProducts {
+      display: none; 
+    }
+    .filters {
+      background-color: #F9EDE4;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      max-width: 400px;
+      margin: 20px auto;
+    }
+
+    .filter-group {
+      margin-bottom: 15px;
+    }
+
+    .filter-group label {
+      font-weight: bold;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .filter-group select,
+    .filter-group button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .filter-group button {
+      background-color: #E0007C;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .filter-group button:hover {
+      background-color: #E13576;
+    }
+
+    .filter-group select {
+      cursor: pointer;
+    }
+
+    
+  </style>
+</head>
+<body>
+  <button id="logoutButton">Logout</button>
+  <h1 id="wishlistTitle"> Welcome to your Wishlist! </h1>
+  
+  <!-- Buttons for filtering and creating an outfit -->
+  <div id="controls">
+    <button id="filterButton">Filter Products</button>
+ 
+    <a href="./outfit.html">
+      <button id="createOutfitButton">Outfits</button>
+    </a>
+  </div>
+  <div class="filters" id="filterProducts">
+    <div class="filter-group">
+      <label for="storeFilter">Filter by Store:</label>
+      <select id="storeFilter">
+        <option value="">All Stores</option>
+        <option value="store1">Store 1</option>
+        <option value="store2">Store 2</option>
+        <option value="store3">Store 3</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Sort by Price:</label>
+      <button id="sortPriceAsc">Low to High</button>
+      <button id="sortPriceDesc">High to Low</button>
+    </div>
+  </div>
+
+  <!-- Container for displaying products -->
+ 
+  <ul id="wishlistItems" class="wishlist-container"></ul>
+
+  <div id="outfitContainer" style="display: none;">
+    <h2>Your Outfit</h2>
+    <div id="outfitList"></div>
+    <button id="saveOutfitButton">Save Outfit</button>
+  </div>
+
+  
+
+</body>
+</html>
